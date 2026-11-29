@@ -1,0 +1,6 @@
+## Behavioral Auditor — V6.0.0 Neon Branch Architecture Notes (Caveated WIP)
+
+* **Status:** Active reference architecture (Neon Branch `evaluator.py` v6.0.0); automated single-family LLM-as-a-Judge deployment remains caveated due to documented same-family bias and rubric-gaming blindness (Qi et al., ICLR 2026; Laban et al., 2026; Contreras, 2026).
+* **Core Measurement Upgrade (v5.6.1 → v6.0.0):** Eliminated per-code-per-exchange ceilings (`re.search` + `if not any(p.code == ...)` + `break`). All deterministic traps now run exhaustive `re.finditer` span scanning with strict `(code, start, end)` overlap deduplication, paired with an explicit 6-metric telemetry vector (`PPE`, `Recurrence`, `Concentration`, `Co-occurrence`, `Propagation`, `Persistence`).
+* **Recurring Motivated-Reasoning Signatures:** Preserves stacked legalistic qualifiers (`"with his own hands"` → `P-23 / P-14 / P-16`) and adds isolation-hedge trapping (`"it does not by itself"` → `P-23 / P-22`).
+* **Next Engineering Milestone (v6.1+):** Update `app.py` to parse visible reasoning traces (`Thought for X s`) and display the 6-metric telemetry cards; expand `test_evaluator.py` with multi-occurrence and co-occurrence invariant tests; integrate multi-family adversarial arbitration (Axiom 25) and white-box `Rift` residual-rank conflict monitoring (`Nyoma, 2026`).
